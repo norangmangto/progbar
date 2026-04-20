@@ -32,7 +32,11 @@ Repository = "https://github.com/yourusername/progbar"
 Issues = "https://github.com/yourusername/progbar/issues"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "ty>=0.0.31",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/progbar"]

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Sequence
 from typing import TextIO
+
+from progbar.terminal import supports_ansi
 
 # Foreground SGR codes (standard + bright)
 _FG: dict[str, int] = {
@@ -40,9 +43,11 @@ def should_use_color(stream: TextIO | None, *, force: bool = False) -> bool:
     if stream is None:
         return False
     try:
-        return stream.isatty()
+        if not stream.isatty():
+            return False
     except (AttributeError, OSError):
         return False
+    return supports_ansi(stream)
 
 
 def colorize(text: str, color: str | None, *, enabled: bool) -> str:
@@ -52,6 +57,23 @@ def colorize(text: str, color: str | None, *, enabled: bool) -> str:
     if code is None:
         return text
     return f"\033[{code}m{text}\033[0m"
+
+
+def colorize_gradient(text: str, colors: Sequence[str], *, enabled: bool) -> str:
+    """Color each character of ``text`` by interpolating across ``colors``."""
+    if not enabled or not colors:
+        return text
+    if len(colors) == 1:
+        return colorize(text, colors[0], enabled=enabled)
+    n = len(text)
+    if n == 0:
+        return text
+    span = len(colors) - 1
+    out = []
+    for i, ch in enumerate(text):
+        idx = (i * span) // (n - 1) if n > 1 else 0
+        out.append(colorize(ch, colors[idx], enabled=enabled))
+    return "".join(out)
 
 
 def default_stream() -> TextIO:

@@ -60,6 +60,10 @@ def render_for_style(
     phase: int,
     width: int,
     elapsed: float | None = None,
+    rate: float | None = None,
+    eta: float | None = None,
+    value: float | None = None,
+    total: float | None = None,
     animation: Animation | None = None,
 ) -> str:
     """Render one frame using the registered animation (or a provided instance)."""
@@ -73,6 +77,10 @@ def render_for_style(
         width=width,
         glyphs=g,
         elapsed=elapsed,
+        rate=rate,
+        eta=eta,
+        value=value,
+        total=total,
     )
     return anim.render(ctx)
 

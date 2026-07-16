@@ -26,6 +26,8 @@ BLOCKS_UNICODE = GlyphSet(
     bounce_head="\u25cf",  # ●
     bounce_left="\u276e",  # ❮
     bounce_right="\u276f",  # ❮
+    success="\u2714",
+    fail="\u2718",
 )
 
 SPINNER_UNICODE = GlyphSet(
@@ -51,6 +53,8 @@ SPINNER_UNICODE = GlyphSet(
     bounce_head="\u25cf",
     bounce_left="<",
     bounce_right=">",
+    success="\u2714",
+    fail="\u2718",
 )
 
 BOUNCE_UNICODE = GlyphSet(
@@ -63,4 +67,6 @@ BOUNCE_UNICODE = GlyphSet(
     bounce_head="\u25cf",
     bounce_left="<",
     bounce_right=">",
+    success="\u2714",
+    fail="\u2718",
 )

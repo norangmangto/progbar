@@ -12,6 +12,8 @@ BLOCKS_ASCII = GlyphSet(
     bounce_head="o",
     bounce_left="<",
     bounce_right=">",
+    success="+",
+    fail="x",
 )
 
 SPINNER_ASCII = GlyphSet(
@@ -24,6 +26,8 @@ SPINNER_ASCII = GlyphSet(
     bounce_head="o",
     bounce_left="<",
     bounce_right=">",
+    success="+",
+    fail="x",
 )
 
 BOUNCE_ASCII = GlyphSet(
@@ -36,4 +40,6 @@ BOUNCE_ASCII = GlyphSet(
     bounce_head="o",
     bounce_left="<",
     bounce_right=">",
+    success="+",
+    fail="x",
 )

@@ -22,6 +22,8 @@ class GlyphSet:
     bounce_head: str | None = None
     bounce_left: str | None = None
     bounce_right: str | None = None
+    success: str | None = None
+    fail: str | None = None
 
 
 def merge_glyphsets(base: GlyphSet, patch: GlyphSet | None) -> GlyphSet:
@@ -53,6 +55,19 @@ class RenderContext:
     """Resolved glyphs (no ``None`` fields needed for the active animation)."""
 
     elapsed: float | None = None
+    """Seconds since the bar/spinner started."""
+
+    rate: float | None = None
+    """Progress units per second; ``None`` when it cannot be estimated yet."""
+
+    eta: float | None = None
+    """Estimated seconds remaining; ``None`` when it cannot be estimated."""
+
+    value: float | None = None
+    """Current progress value (determinate bars only)."""
+
+    total: float | None = None
+    """Target total value (determinate bars only)."""
 
 
 @runtime_checkable
